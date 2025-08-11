@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spiderman</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link href="style.css" rel="stylesheet">
+  </head>
+  <body>
+    <!--Navbar-->
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand me-auto" href="#">
+            <img src="https://media2.giphy.com/media/bA9k0HWb8t84yXKJia/giphy.webp" alt="Logo" height="60">
+        </a>
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">
+                <img src="https://media2.giphy.com/media/bA9k0HWb8t84yXKJia/giphy.webp" alt="Logo" height="60">
+            </h5>
+            <button type="button" class="btn-close offcanvas-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
+              <li class="nav-item">
+                <a class="nav-link mx-lg-2 active" aria-current="page" href="#">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link mx-lg-2" href="#About">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link mx-lg-2" href="#villanos">Villains</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link mx-lg-2" href="#carrusel">Extras</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link mx-lg-2" href="#contacto">Contact</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+       <a href="#" class="login-button" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+    </nav>
+    <!--End Navbar-->
+    <!-- Modal de Login -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="loginModalLabel">Iniciar Sesión</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="loginEmail" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="loginEmail" required>
+              </div>
+              <div class="mb-3">
+                <label for="loginPassword" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="loginPassword" required>
+              </div>
+              <button type="submit" class="btn btn-danger w-100">Entrar</button>
+            </form>
+            <div class="text-center mt-3">
+              <span>¿No tienes cuenta? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Regístrate</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="registerModalLabel">Registro de Usuario</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="registerName" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="registerName" required>
+              </div>
+              <div class="mb-3">
+                <label for="registerEmail" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="registerEmail" required>
+              </div>
+              <div class="mb-3">
+                <label for="registerPassword" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="registerPassword" required>
+              </div>
+              <div class="mb-3">
+                <label for="registerConfirmPassword" class="form-label">Confirmar Contraseña</label>
+                <input type="password" class="form-control" id="registerConfirmPassword" required>
+              </div>
+              <button type="submit" class="btn btn-danger w-100">Registrarse</button>
+            </form>
+            <div class="text-center mt-3">
+              <span>¿Ya tienes cuenta? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Inicia sesión</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--hero section-->
+    <section class="hero-section">
+      <div class="container py-5">
+        <div class="row justify-content-center align-items-center mb-4">
+          <div class="col-12 text-center">
+            <h1 class="spiderverse-title">Welcome to the Spiderverse</h1>
+            <p class="lead text-white spiderverse-desc mx-auto" style="max-width: 600px;">
+              Explora el mundo de Spiderman con nosotros y descubre los secretos del multiverso arácnido. ¡Conoce a los héroes, villanos y leyendas que lo hacen único!
+            </p>
+            <a href="#cards" class="spiderverse-btn">Ver Spiderverso</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--End hero section-->
+    <section class="about-section my-5" id="About">
+      <div class="container py-5">
+        <div class="row justify-content-center align-items-center mb-4">
+          <div class="col-md-4 text-center mb-3 mb-md-0">
+            <img src="https://i.pinimg.com/736x/d8/fd/38/d8fd385188193a28f70829ff5ef74e4e.jpg" alt="Spiderman" class="img-fluid rounded shadow" style="max-height: 900px; animation: fadeInLeft 1.2s;">
+          </div>
+          <div class="col-md-8 text-center text-md-start">
+            <h2 class="about-title">¿Quién es Spiderman?</h2>
+            <p class="text-light about-desc mb-3 mx-auto" style="max-width: 700px;">
+              Spider-Man es uno de los superhéroes más emblemáticos y queridos del universo Marvel, creado por el escritor Stan Lee y el dibujante Steve Ditko en 1962. Detrás de la máscara se encuentra Peter Parker, un joven inteligente y tímido que, tras ser mordido por una araña radiactiva, adquiere habilidades sobrehumanas: fuerza, velocidad, agilidad, la capacidad de trepar muros y su característico "sentido arácnido", que le advierte del peligro.<br>
+              Peter es huérfano y vive con sus tíos, Ben y May Parker, quienes le inculcan fuertes valores morales. Tras utilizar inicialmente sus poderes para beneficio personal, Peter sufre una tragedia que marcará su vida para siempre: la muerte de su Tío Ben, causada indirectamente por su indiferencia. Este hecho le enseña una lección que definirá su camino como héroe:
+            </p>
+            <p class="text-light about-desc mb-3 mx-auto"style="max-width: 700px;">"Un gran poder conlleva una gran responsabilidad."</p>
+            <p class="text-light about-desc mb-3 mx-auto" style="max-width: 700px;">
+              Desde entonces, Spider-Man se convierte en un protector incansable de Nueva York, luchando contra villanos como el Duende Verde, el Doctor Octopus, Venom y muchos más. A pesar de sus hazañas, Peter suele enfrentarse a la incomprensión pública, problemas personales, dificultades económicas y pérdidas dolorosas, lo que lo hace un personaje profundamente humano y relatable.<br>
+              A lo largo de los años, han surgido diferentes versiones del personaje en universos alternativos, como Miles Morales, Spider-Gwen, Spider-Man 2099 o Superior Spider-Man, cada uno aportando nuevas perspectivas al legado del héroe.<br>
+              Más allá de sus poderes, lo que hace a Spider-Man un ícono es su determinación, su humanidad y su deseo inquebrantable de hacer lo correcto, incluso cuando el mundo está en su contra. Es el reflejo del héroe que puede haber en cualquiera de nosotros, luchando cada día con coraje, compasión y responsabilidad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Cards Section Spiderverse Mejorada -->
+    <section class="spiderverse-cards-section my-5" id="cards">
+      <div class="container py-5">
+        <div class="text-center mb-4">
+          <h2 class="spiderverse-cards-title">Conoce a los Spiderman del Multiverso</h2>
+          <p class="spiderverse-cards-desc">Explora las diferentes versiones de Spiderman y descubre sus historias.</p>
+        </div>
+        <div class="d-flex justify-content-center my-4">
+          <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExY2VsYTI4YXZqZjZ2MThnZXloNWxsMjFrbzdsdWFvM2ZrNWtzNjdyZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/zTKzfsR5hH8Ru0hPZw/giphy.gif"
+               alt="GIF"
+               class="img-fluid rounded"
+               style="max-height: 100px;">
+        </div>
+        <div class="spiderverse-cards-frame">
+          <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/736x/11/ca/5c/11ca5c6b0fa1fcf2ae899520837b7743.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Spiderman (Tierra-616)</h5>
+              <p class="card-text">En el universo principal, un joven llamado Peter Parker es mordido por una araña radioactiva y aprende por las malas que con gran poder… viene una gran responsabilidad. Desde entonces, lucha incansablemente por proteger a los inocentes. Él no solo es un héroe… ¡es el asombroso Spider-Man!</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/originals/05/52/c8/0552c81b701bf680cf92fa2d4778859b.gif');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Spiderman 2099</h5>
+              <p class="card-text">Miguel O’Hara, un genio de la genética, sufre un accidente que fusiona su ADN con el de una araña. Con garras, colmillos y visión mejorada, se convierte en el justiciero del mañana… ¡el implacable Spider-Man 2099! </p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modal2099">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/736x/37/06/7c/37067ce88a3122efa40af0b9556b0d17.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Superior Spiderman</h5>
+              <p class="card-text">Otto Octavius toma el cuerpo de Peter Parker, pero hereda también su responsabilidad. Transformado por su legado, jura ser más que un héroe… ¡ser el Superior Spider-Man! </p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalSuperior">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://64.media.tumblr.com/81561f19709231eb787aa7d3af5df138/0fc04ffecf1595b6-3b/s540x810/810e67a08382e2130f97808749d311dffb851830.gif');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Ghost-Spider</h5>
+              <p class="card-text">En su mundo, Gwen fue mordida por la araña. Tras la trágica muerte de Peter, carga con culpa y justicia. Ahora, como Ghost-Spider, lucha entre mundos con fuerza, ritmo… y redención.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modal3">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://media.tenor.com/7nu7O0Gq-BgAAAAM/miles-morales-shameik-moore.gif');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Spiderman (Miles Morales)</h5>
+              <p class="card-text">«Un héroe no es el que gana siempre. Es el que siempre lo intenta.» </p>
+              <p class="card-text">―Miles Morales</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalMiles">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://media.tenor.com/3CmoxCQUQyQAAAAM/spider-man-spider-noir.gif');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">SpiderNoir</h5>
+              <p class="card-text">«Digan sus oraciones, punks: aquí viene The Spider-Man.»</p>
+              <p class="card-text">―Spider-Man Noir</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalNoir">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://64.media.tumblr.com/0e3d601e16cc7e65bbca7e060e081a13/4bd58bda0dd5eb29-40/s540x810/c66c153ef4f38479820f03371c5b3a88bdecc00b.gifv');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Scarlet Spider</h5>
+              <p class="card-text">Clon de Peter Parker, pero con un alma propia. Ben Reilly busca redención con su propio camino. Más rudo, más directo… él es el Scarlet Spider. </p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalScarlet">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://64.media.tumblr.com/21a3bfd71ddc8fe298cfc3500515ab8c/tumblr_nbwsdjRCSJ1rx7j9mo1_500.gif');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Spectacular Spiderman</h5>
+              <p class="card-text">El joven Peter Parker en su mejor versión animada. Inteligente, rápido y lleno de corazón. ¡Un Spider-Man que honra su nombre: Spectacular! </p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalSpectacular">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/736x/44/96/c6/4496c6f727add55c11ffc24a05577fab.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Spiderman Lego</h5>
+              <p class="card-text">Este Spider-Man ha salvado el mundo ladrillo a ladrillo. Con humor, valentía y bloques, ha enfrentado amenazas como Galactus y Kang. ¡Pequeño en tamaño, gigante en heroísmo! </p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalLego">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/originals/25/35/7b/25357bc510dae834929aa98b02f60918.gif');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Spider-Punk</h5>
+              <p class="card-text">Guitarra en mano y rebelde de corazón, Spider-Punk se enfrenta al sistema con riffs y telarañas. ¡El Spider-Man del rock y la revolución! </p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalPunk">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0bf56105-3dca-4f6c-aaa9-d225913ebeb9/dda2mca-62b90b2f-4651-415e-b9d2-74172400e877.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzBiZjU2MTA1LTNkY2EtNGY2Yy1hYWE5LWQyMjU5MTNlYmViOVwvZGRhMm1jYS02MmI5MGIyZi00NjUxLTQxNWUtYjlkMi03NDE3MjQwMGU4NzcuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.DQccViyllVNlEn3psbgNnyM0Kk0ZTZnd_NfeV7hQsUw');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">SP//dr (Peni Parker)</h5>
+              <p class="card-text">Conectada psíquicamente a un mecha pilotado por una araña, Peni combina ciencia, valentía y emoción. En su mundo futurista, ella es SP//dr. </p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalPenny">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/1200x/d9/f3/62/d9f36282040d9e52de6bf9a825fcde31.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Ultimate Spiderman</h5>
+              <p class="card-text">En un mundo moderno, Peter Parker gana poderes tras ser mordido por una araña OZ. Tras la muerte del Tío Ben, decide usar su don para el bien. Joven, brillante y decidido: el Spider-Man de una nueva era. </p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalUltimate">Ver más</button>
+            </div>
+          </div>
+        </div>
+        
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modals -->
+    <div class="modal fade" id="modal616" tabindex="-1" aria-labelledby="modal616Label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal616Label">Spiderman (Tierra-616)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://i.pinimg.com/736x/11/ca/5c/11ca5c6b0fa1fcf2ae899520837b7743.jpg" class="img-fluid rounded mb-3" alt="Spiderman 616">
+            <p>Peter Parker, el Spiderman original, es mordido por una araña radioactiva y aprende que un gran poder conlleva una gran responsabilidad. Es el héroe más emblemático del universo Marvel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modal2099" tabindex="-1" aria-labelledby="modal2099Label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal2099Label">Spiderman 2099</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://i.pinimg.com/736x/e3/b1/a4/e3b1a42d6eda85f04b238f4b569d1159.jpg" class="img-fluid rounded mb-3" alt="Spiderman 2099">
+            <p>Miguel O'Hara es el Spiderman del futuro, con habilidades y tecnología únicas. Su historia transcurre en el año 2099, donde lucha contra el crimen en una Nueva York futurista.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalSuperior" tabindex="-1" aria-labelledby="modalSuperiorLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalSuperiorLabel">Superior Spiderman</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://i.pinimg.com/1200x/eb/6f/63/eb6f63bfb419767bdbeaff30f91caa2b.jpg" class="img-fluid rounded mb-3" alt="Superior Spiderman">
+            <p>Otto Octavius, el Doctor Octopus, toma el cuerpo de Peter Parker y decide ser un mejor Spiderman, usando su inteligencia y métodos más duros para combatir el crimen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modal3" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal3Label">Ghost-Spider</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://i.pinimg.com/1200x/71/43/b5/7143b59059740369b70eb334e0412566.jpg" class="img-fluid rounded mb-3" alt="Spiderman 4">
+            <p>Gwendolyn Maxine "Gwen" Stacy es la hija del Capitán George Stacy y una joven estudiante, amante de la música, que fue picada por una araña radiactiva. Esto provocó que adquiriera poderes arácnidos. En un principio usa estas habilidades para su propio beneficio y se introduce en el mundo del entretenimiento, adoptando la identidad secreta de Spider-Woman. Después de un combate, en el que muere Peter Parker, Gwen comprende que un "gran poder conlleva una gran responsabilidad" y desde ese momento dedica plenamente su vida a combatir el mal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalMiles" tabindex="-1" aria-labelledby="modal1Label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal1Label">Spiderman (Miles Morales)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://i.redd.it/anybody-wanna-watch-a-miles-morales-animated-show-in-the-v0-x4kz53qjqfta1.jpg?width=752&format=pjpg&auto=webp&s=0cea9edb76a45b3b445d0ab1c2a30f375bfc4350" class="img-fluid rounded mb-3" alt="Spiderman 5">
+            <p>Miles Gonzalo Morales es un adolescente de ascendencia afroamericana y latina residente en Brooklyn; quien después de haber sido mordido por una araña genéticamente modificada diseñada por el némesis de Spider-Man, Norman Osborn, asumió la identidad de Spider-Man en el Universo Ultimate tras la muerte de Peter Parker.
+
+Posteriormente, tras las Guerras Secretas y la destrucción del multiverso, Miles y su familia fueron desplazados a la nueva Tierra-616 y comparte el título de Spider-Man con el Peter Parker de este universo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalNoir" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal3Label">SpiderNoir</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://cdn.marvel.com/u/prod/marvel/i/mg/5/e0/5bc77a942112a/clean.jpg" class="img-fluid rounded mb-3" alt="Spiderman 4">
+            <p>Justo cuando las cosas empezaban a irle bien a Peter Parker (por una vez), algo malo ocurrió. Mientras visitaba a un moribundo Otto Octavius, la mente de Peter se intercambió repentinamente con la de Otto, lo que le permitió vivir y moverse en su cuerpo. Pero justo antes de morir, Otto descubrió el verdadero significado de «Un gran poder conlleva una gran responsabilidad» a través de los desgarradores recuerdos de Peter, así que decidió estar a la altura de su legado y convertirse en el Spider-Man Superior.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalScarlet" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal3Label">Scarlet Spider</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://i.pinimg.com/474x/1c/f7/3c/1cf73c028b2338b64805ac7cb852dd1d.jpg" class="img-fluid rounded mb-3" alt="Spiderman 4">
+            <p>Ben Reilly fue un clon de Peter Parker creado por el Jackal. Estuvo años alejado de Parker, y supuestamente desaparecido en un autoexilio de cinco años por Nueva York, pero regresó justo cuando el original pasaba un mal momento, con su tía May convaleciente. Colaboró con Parker bajo el nombre de Scarlet Spider. En un giro de los acontecimientos, más adelante, unas pruebas revelaron que Peter era el verdadero clon.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalSpectacular" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal3Label">Spectacular Spiderman</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://i.pinimg.com/736x/d3/9d/15/d39d15f68eef88161f91f9e3cf5d6551.jpg" class="img-fluid rounded mb-3" alt="Spiderman 4">
+            <p>Peter Benjamin Parker era un niño prodigio, huérfano, que vivía con sus tíos en Forest Hills ,Queens . Aunque era hijo único, Peter consideraba a Eddie Brock , un niño cuyos padres murieron con los de Peter en un accidente aéreo ,su hermano mayor; Peter y Eddie, de hecho, se conocían como "Bro". En la guardería, Peter conoció y se hizo mejor amigo de Eugene Thompson , a quien apodó Flash debido a su tendencia a correr desnudo en ese momento.Sin embargo, su relación se agrió en la escuela secundaria. Flash se convirtió en el jugador estrella de fútbol americano de Midtown High, y Parker se volvió extremadamente brillante en ciencias y se convirtió en un estudiante con honores en Midtown High School . La timidez y el interés académico de Parker a menudo lo convirtieron en un paria social y en el blanco de los acosadores, principalmente la estrella del fútbol americano Flash Thompson. En la escuela secundaria, Peter había hecho dos nuevos mejores amigos: Gwen Stacy y Harry Osborn .
+</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalLego" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal3Label">Spiderman Lego</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://i.redd.it/oqkp4yd9mi2e1.jpeg" class="img-fluid rounded mb-3" alt="Spiderman 4">
+            <p>Peter Benjamin Parker, conocido en secreto como Spider-Man, es un superhéroe arácnido perteneciente a la Tierra-13122, es decir, el Universo de LEGO. Spider-Man es un héroe callejero que a ayudado a varios héroes, entre ellos los Vengadores, y a salvado a la Tierra de seres como Galactus o Kang.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalPunk" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal3Label">SpiderPunk</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://i.pinimg.com/1200x/78/50/02/7850024278f42d18bb94ce788e7b4d0f.jpg" class="img-fluid rounded mb-3" alt="Spiderman 4">
+            <p>Spider-Man o Hobie Brown en su identidad civil es un joven afroamericano que fue picado por una araña radiactiva y asumió el papel de Spider-Man para liderar un ejercito contra la tiranía del Presidente Norman Osborn. Tras liberar a su mundo de la opresión, se unió al grupo de Superior Spider-Man para combatir a Los Herederos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalPenny" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal3Label">SP//dr (Peni Parker)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://i.pinimg.com/736x/b4/ef/99/b4ef99f0bd1d5287f4c216b7170993bc.jpg" class="img-fluid rounded mb-3" alt="Spiderman 4">
+            <p>JPeni Parker es una niña que tuvo que pilotar un traje mecánico llamado SP//dr, después de que el piloto original, su padre, fuera asesinado. Sus tíos le animan a tomar su lugar debido a que la máquina solamente responde a alguien con una genética similar al del piloto original.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalUltimate" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal3Label">Ultimate Spiderman</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <img src="https://preview.redd.it/27o661styx071.jpg?width=1080&crop=smart&auto=webp&s=af43d350623aedbe813f75a9f973189342193497" class="img-fluid rounded mb-3" alt="Spiderman 4">
+            <p>Peter Parker era un tímido e inteligente estudiante de preparatoria que vivía en Queens, Nueva York con sus tíos Ben y May Parker. Peter adquirió las habilidades proporcionales de una araña gracias a la mordida de una que fue expuesta a la droga OZ.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="modalVenom" tabindex="-1" aria-labelledby="modalVenomLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalVenomLabel">Venom</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://64.media.tumblr.com/2e4985e552c2d1ba7037ddcf1ff2ff08/5489920d7880aa57-86/s540x810/5e1a48729da059319c345c2394522ec73df0a79a.gif" class="img-fluid rounded mb-3" alt="Venom">
+        <p><strong>Venom</strong> es la unión de Eddie Brock y el simbionte alienígena. Juntos poseen fuerza, velocidad y la habilidad de crear telarañas propias. Aunque comenzó como villano, a veces actúa como anti-héroe.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalDuende" tabindex="-1" aria-labelledby="modalDuendeLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalDuendeLabel">Duende Verde</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://i.pinimg.com/1200x/e2/e4/c3/e2e4c3730caaafb5d7fed90558a1c423.jpg" class="img-fluid rounded mb-3" alt="Duende Verde">
+        <p><strong>Norman Osborn</strong> es el Duende Verde, un genio industrial y científico cuya locura lo lleva a enfrentarse a Spiderman con armas y bombas de alto poder. Es responsable de la muerte de Gwen Stacy y de muchas tragedias en la vida de Peter Parker.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalOctopus" tabindex="-1" aria-labelledby="modalOctopusLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalOctopusLabel">Doctor Octopus</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://i.pinimg.com/1200x/e2/2a/c2/e22ac2676e090444eb0565c83b41970f.jpg" class="img-fluid rounded mb-3" alt="Doctor Octopus">
+        <p><strong>Otto Octavius</strong>, conocido como Doctor Octopus, es un brillante científico cuyos brazos mecánicos le otorgan gran fuerza y versatilidad. Ha estado cerca de derrotar a Spiderman en varias ocasiones e incluso llegó a ocupar su cuerpo como el Superior Spiderman.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalSand" tabindex="-1" aria-labelledby="modalSandLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalSandLabel">Sandman</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://i.pinimg.com/736x/19/1e/49/191e490444ca1901816c3e211f8afebb.jpg" class="img-fluid rounded mb-3" alt="Sandman">
+        <p><strong>Sandman</strong> (Flint Marko) puede transformar su cuerpo en arena, permitiéndole cambiar de tamaño, forma y resistir ataques físicos. Es un villano trágico que a veces busca redención.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalElectro" tabindex="-1" aria-labelledby="modalElectroLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalElectroLabel">Electro</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://i.pinimg.com/736x/14/59/62/145962bdcc458d29da5ad6b77a3f6739.jpg" class="img-fluid rounded mb-3" alt="Electro">
+        <p><strong>Electro</strong> (Max Dillon) puede manipular y generar electricidad tras un accidente. Es uno de los enemigos más electrizantes de Spiderman y ha formado parte de los Seis Siniestros.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalMysterio" tabindex="-1" aria-labelledby="modalMysterioLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalMysterioLabel">Mysterio</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://sm.ign.com/ign_es/gallery/s/spider-man/spider-man-10-essential-mysterio-comics_v67t.jpg" class="img-fluid rounded mb-3" alt="Mysterio">
+        <p><strong>Mysterio</strong> (Quentin Beck) es un maestro del engaño y los efectos especiales. Sus ilusiones han puesto a Spiderman en situaciones extremas y peligrosas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalSpot" tabindex="-1" aria-labelledby="modalSpotLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalSpotLabel">Spot</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://gifdb.com/images/high/spot-unleashing-power-spider-verse-2is8iqi2k1ecf0t4.gif" class="img-fluid rounded mb-3" alt="Spot">
+        <p><strong>Spot</strong> (Jonathan Ohnn) puede crear portales interdimensionales con sus manchas, lo que le permite atacar y escapar de formas impredecibles.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalProwler" tabindex="-1" aria-labelledby="modalProwlerLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalProwlerLabel">Prowler</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://media1.tenor.com/m/QiB_6JUdxzcAAAAd/prowler-into-the-spider-verse.gif" class="img-fluid rounded mb-3" alt="Prowler">
+        <p><strong>Prowler</strong> (Aaron Davis) era un ladrón y criminal profesional. Su hermano solía ser su compañero en este tipo de actividades criminales. Mientras que su hermano se reformó cuando se casó con Rio Morales y se convirtió en padre, Aaron continuó sus actividades criminales como el Prowler y se separó de su hermano.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalBuitre" tabindex="-1" aria-labelledby="modalBuitreLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalBuitreLabel">Buitre</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://pm1.aminoapps.com/6262/e3714ed48c2d50f2ba5b71f5be7e08536c4a7ed1_hq.jpg" class="img-fluid rounded mb-3" alt="Buitre">
+        <p><strong>Buitre</strong> (Adrian Toomes) es un ingeniero que usa un traje alado para volar y cometer crímenes. Su avanzada edad no le impide ser un rival formidable para Spiderman.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalKing" tabindex="-1" aria-labelledby="modalKingLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalKingLabel">Kingpin</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://alfabetajuega.com/hero/2024/06/kingpin-ha-demostrado-una-vez-mas-su-gran-crueldad-en-el-universo-marvel.jpg?width=1200" class="img-fluid rounded mb-3" alt="Kingpin">
+        <p><strong>Kingpin</strong> (Wilson Fisk) es el jefe criminal más poderoso de Nueva York. Su fuerza física y su mente estratégica lo convierten en un enemigo temible tanto para Spiderman como para Daredevil.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalLagarto" tabindex="-1" aria-labelledby="modalLagartoLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLagartoLabel">Lagarto</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://i.pinimg.com/736x/0a/f8/75/0af8753cbf6d571e7d765efd26db2850.jpg" class="img-fluid rounded mb-3" alt="Lagarto">
+        <p><strong>Lagarto</strong> (Dr. Curt Connors) es un científico que, tras un experimento fallido, se transforma en una criatura reptiliana con fuerza y agilidad sobrehumanas. Lucha constantemente contra su lado salvaje.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalCarnage" tabindex="-1" aria-labelledby="modalCarnageLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalCarnageLabel">Carnage</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://i.pinimg.com/originals/2a/7d/e7/2a7de7c25b11ec0ed3aab67258d4ee70.gif" class="img-fluid rounded mb-3" alt="Carnage">
+        <p><strong>Carnage</strong> (Cletus Kasady) es la fusión de un asesino en serie con un simbionte, lo que da lugar a uno de los villanos más violentos y peligrosos del universo Marvel.</p>
+      </div>
+    </div>
+  </div>
+</div>
+ <!--hero section Villanos-->
+    <section class="hero-section2" id="villanos">
+      <div class="container py-5">
+        <div class="row align-items-center mb-4">
+          <!-- Título y texto -->
+          <div class="col-md-5 mb-3 mb-md-0">
+            <h2 class="villain-title">Villanos</h2>
+            <p class="text-light villain-desc">
+              Los villanos de Spider-Man son tan emblemáticos como el propio héroe. A lo largo de su historia en los cómics, series animadas, películas y videojuegos, Peter Parker ha enfrentado una galería de antagonistas únicos, complejos y profundamente humanos. Estos villanos no solo representan desafíos físicos, sino también conflictos emocionales, morales y filosóficos que reflejan los dilemas del propio Spider-Man.
+            </p>
+            <p class="text-light villain-desc">
+              La mayoría de los enemigos de Spidey no son malvados por naturaleza. Muchos de ellos son personas comunes transformadas por tragedias, accidentes científicos o decisiones desesperadas, lo que los hace más realistas y, en ocasiones, hasta trágicos. 
+            </p>
+            <a href="#cards-villanos" class="villain-btn">Ver galería de villanos</a>
+          </div>
+          <!-- Carrusel de villanos -->
+          <div class="col-md-7">
+            <div id="villanosCarousel" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 600px; max-height: 1200px; overflow: hidden;">
+                <div class="carousel-item active">
+                  <img src="https://i.pinimg.com/originals/4e/74/70/4e7470bfa73fa2a1a70cba575b297073.gif" class="d-block w-100 h-100" alt="Duende Verde" style="object-fit:cover;">
+                </div>
+                <div class="carousel-item">
+                  <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbm1vdjcxajdnMDlleXRtYXd6d3FrY3hmd2MxMHlrNnl4dTRjdzh3NiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/0ZMJeiQg7g3aFPT3DV/giphy.gif" class="d-block w-100 h-100" alt="Venom" style="object-fit:cover;">
+                </div>
+                <div class="carousel-item">
+                  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzVzMWt6YnVwNXpvZDhvb3psZWYyOGN2aW15c200bHd4eGdlMzl0diZlcD12MV9naWZzX3NlYXJjaCZjdD1n/BqC5gpz3QCKyxBcONP/giphy.gif" class="d-block w-100 h-100" alt="Doctor Octopus" style="object-fit:cover;">
+                </div>
+                <div class="carousel-item">
+                  <img src="https://media1.tenor.com/m/uf8zd10lBakAAAAd/the-spot.gif" class="d-block w-100 h-100" alt="Spot" style="object-fit:cover;">
+                </div>
+                <!-- Agrega más villanos si lo deseas -->
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#villanosCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#villanosCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--End hero section-->
+
+    <!-- Título para el carrusel de Extras -->
+<!-- Cards de Villanos -->
+<section class="villains-cards-section my-5" id="cards-villanos" style="position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;background:linear-gradient(120deg,#1a1a1a 80%,#e62429 100%),url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;box-shadow:0 0 32px 0 #e62429cc,0 0 0 8px #e6242922;overflow-x:hidden;">
+  <div class="container py-5">
+    <div class="text-center mb-4">
+      <h2 class="villains-cards-title" style="font-family:'Bebas Neue',Impact,'Arial Black',sans-serif;font-size:2.7rem;color:#fff;letter-spacing:2px;text-shadow:0 2px 16px #e62429,0 1px 0 #000;border-left:8px solid #e62429;padding-left:18px;margin-bottom:18px;animation:spiderverseTitlePop 1.2s cubic-bezier(.68,-0.55,.27,1.55);">Villanos Destacados</h2>
+      <p class="villains-cards-desc" style="color:#bfc9ff;font-size:1.1rem;letter-spacing:1px;">Conoce a los enemigos más icónicos de Spiderman.</p>
+    </div>
+    <div class="villains-cards-frame" style="background:rgba(10,10,10,0.92);border:3px solid #e62429;border-radius:2rem;box-shadow:0 0 32px 0 #e62429cc,0 0 0 8px #0008;margin:0 auto 2rem auto;max-width:1200px;padding:2.5rem 1.5rem 2rem 1.5rem;">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/1200x/e2/e4/c3/e2e4c3730caaafb5d7fed90558a1c423.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Duende Verde</h5>
+              <p class="card-text">Norman Osborn, el enemigo más peligroso y retorcido de Spiderman. Su locura y su intelecto lo hacen impredecible.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalDuende">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/736x/4b/3d/92/4b3d92e343b367e70c49b2eaef4fa298.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Venom</h5>
+              <p class="card-text">Venom es la unión de Eddie Brock y un simbionte alienígena. Odia a Spiderman, pero a veces actúa como un anti-héroe.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalVenom">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/1200x/e2/2a/c2/e22ac2676e090444eb0565c83b41970f.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Doctor Octopus</h5>
+              <p class="card-text">Otto Octavius, conocido como Doc Ock, es un genio científico con brazos mecánicos que desafía constantemente a Spiderman.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalOctopus">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/736x/19/1e/49/191e490444ca1901816c3e211f8afebb.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Sandman</h5>
+              <p class="card-text">Flint Marko puede transformar su cuerpo en arena, lo que lo hace casi invulnerable y capaz de cambiar de forma.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalSand">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/736x/14/59/62/145962bdcc458d29da5ad6b77a3f6739.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Electro</h5>
+              <p class="card-text">Max Dillon, tras un accidente eléctrico, obtiene el poder de controlar la electricidad y se convierte en Electro.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalElectro">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://sm.ign.com/ign_es/gallery/s/spider-man/spider-man-10-essential-mysterio-comics_v67t.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Mysterio</h5>
+              <p class="card-text">Quentin Beck, maestro de los efectos especiales y la ilusión, usa el engaño para confundir a Spiderman.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalMysterio">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://gifdb.com/images/high/spot-unleashing-power-spider-verse-2is8iqi2k1ecf0t4.gif');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Spot</h5>
+              <p class="card-text">Jonathan Ohnn puede crear portales interdimensionales con sus manchas, lo que lo hace un rival impredecible.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalSpot">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://media1.tenor.com/m/QiB_6JUdxzcAAAAd/prowler-into-the-spider-verse.gif');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Prowler</h5>
+              <p class="card-text">Aaron Davis es un inventor y ladrón reformado, a veces enemigo y a veces aliado de Spiderman.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalProwler">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://pm1.aminoapps.com/6262/e3714ed48c2d50f2ba5b71f5be7e08536c4a7ed1_hq.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Buitre</h5>
+              <p class="card-text">Adrian Toomes, el Buitre, usa un traje alado de alta tecnología para cometer crímenes y enfrentarse a Spiderman.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalBuitre">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://alfabetajuega.com/hero/2024/06/kingpin-ha-demostrado-una-vez-mas-su-gran-crueldad-en-el-universo-marvel.jpg?width=1200');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">KingPin</h5>
+              <p class="card-text">Wilson Fisk, el Kingpin, es el jefe criminal más poderoso de Nueva York y un enemigo recurrente de Spiderman y Daredevil.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalKing">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/736x/0a/f8/75/0af8753cbf6d571e7d765efd26db2850.jpg');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Lagarto</h5>
+              <p class="card-text">El Dr. Curt Connors, tras un experimento fallido, se transforma en el Lagarto, una bestia reptiliana con gran fuerza.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalLagarto">Ver más</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow card-custom spiderverse-bg-card" style="background-image: url('https://i.pinimg.com/originals/2a/7d/e7/2a7de7c25b11ec0ed3aab67258d4ee70.gif');">
+            <div class="spiderverse-card-overlay"></div>
+            <div class="card-body position-relative">
+              <h5 class="card-title">Carnage</h5>
+              <p class="card-text">Carnage es la fusión del psicópata Cletus Kasady con un simbionte, creando un villano aún más letal y sanguinario que Venom.</p>
+              <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalCarnage">Ver más</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="extras-section my-5" id="carrusel">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <span style="font-size:2.5rem; color:#e62429; vertical-align:middle; margin-right:10px;">
+        
+      </span>
+      <h2 class="extras-title d-inline-block">Extras</h2>
+      <p class="text-light extras-desc mt-2">Descubre contenido adicional del multiverso arácnido.</p>
+    </div>
+    <div class="row justify-content-center align-items-center extras-frame py-4 px-2">
+      <div class="col-md-3 text-center mb-4 mb-md-0">
+        <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExc2ZkYzk0bHptcHRoNGVqZmZ1ZmRuM3llZzVzbW9wY3U1YWsycDEwcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/eVD6uyOj69QyR31mJj/giphy.gif"
+             alt="Spiderman GIF Izquierdo"
+             class="img-fluid rounded extras-gif"
+             style="max-height: 320px;">
+      </div>
+      <div class="col-md-6 mb-4 mb-md-0">
+        <div id="spidermanCarousel" class="carousel slide extras-carousel" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 100%; max-height: 600px; overflow: hidden;">
+            <div class="carousel-item active">
+              <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXNsZHFhbjY1c3YwdHByMWloY284ODVseGI3M21zM3B1M3EwcWsxaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/iQ6nbRtdVaKHAjJvg2/giphy.gif" class="d-block w-100 h-100" alt="Spiderman 1" style="object-fit:cover; aspect-ratio: 1/1;">
+              <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-3 extras-caption">
+                <h5>Spiderman Symbiot Suit</h5>
+                <p>"Y luego... Luego hice esto"</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://i.pinimg.com/1200x/e7/8a/88/e78a88c5e2d5bb410335cf17c237bab6.jpg" class="d-block w-100 h-100" alt="Spiderman 2" style="object-fit:cover; aspect-ratio: 1/1;">
+              <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-3 extras-caption">
+                <h5>Fotografia de Spiderman</h5>
+                <p>Las fotos que envia Peter a Daily Bugle</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dXQ5b2ljNmxlOG9pOWtrOXc2N2R2dW55NGo5enNkbTZhOWJocm5rYiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Y1L0dHsQrUpkv8Org7/giphy.gif" class="d-block w-100 h-100" alt="Spiderman 3" style="object-fit:cover; aspect-ratio: 1/1;">
+              <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-3 extras-caption">
+                <h5>Atrapen A Spiderman</h5>
+                <p>Tu?...Tu.. El?... Tu... No.. Yo...</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExY3VscGltdmloNGFjazNyMTFoN2x3bmwwNXRxdTk4YnEzOG54dTdzNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/tlGeqcPzHO6HiM2T0P/giphy.gif" class="d-block w-100 h-100" alt="Spiderman 3" style="object-fit:cover; aspect-ratio: 1/1;">
+              <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-3 extras-caption">
+                <h5>Spiderman?</h5>
+                <p>La ciudad necesita justicia… y yo ya no tengo miedo de ensuciarme las manos</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://i.pinimg.com/1200x/76/25/1d/76251ded15843e7665544f0a447f0c48.jpg" class="d-block w-100 h-100" alt="Spiderman 3" style="object-fit:cover; aspect-ratio: 1/1;">
+              <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-3 extras-caption">
+                <h5>Lo hice bien tio Ben?...</h5>
+                <p>Lo hicistes espectacular..</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://i.pinimg.com/originals/df/13/2a/df132ad95c07417e5d08f2f35768f8b4.gif" class="d-block w-100 h-100" alt="Spiderman 3" style="object-fit:cover; aspect-ratio: 1/1;">
+              <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-3 extras-caption">
+                <h5>Es solo eso Miles... Un salto de fe...</h5>
+                <p>The new Spiderman</p>
+              </div>
+            </div>
+            <!-- Agrega más -->
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#spidermanCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#spidermanCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="col-md-3 text-center">
+        <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWZkYjBuOGdldGRpdWI1a3N2dzA2ZGZ2cHprMGVnMWl1N2E0OWdwdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/NiOKY7k4hznnbnkAsl/giphy.gif"
+             alt="Spiderman GIF Derecho"
+             class="img-fluid rounded extras-gif"
+             style="max-height: 320px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Contact Form Section Mejorada -->
+    <section class="contact-section my-5" id="contacto" style="position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;background:linear-gradient(120deg,#181828 80%,#e62429 100%),url('https://wallpapers.com/images/hd/spiderman-4k-2021-1v7k1k7w6v1k1k7w.jpg') center/cover no-repeat;box-shadow:0 0 32px 0 #e62429cc,0 0 0 8px #e6242922;overflow-x:hidden;">
+      <div class="container py-5">
+        <div class="text-center mb-4">
+          <span style="font-size:2.5rem;color:#e62429;vertical-align:middle;margin-right:10px;">
+            <i class="bi bi-envelope-paper-heart-fill"></i>
+          </span>
+          <h2 class="contact-title" style="font-family:'Bebas Neue',Impact,'Arial Black',sans-serif;font-size:2.5rem;color:#fff;letter-spacing:2px;text-shadow:0 2px 16px #e62429,0 1px 0 #000;border-left:8px solid #e62429;padding-left:18px;margin-bottom:18px;animation:spiderverseTitlePop 1.2s cubic-bezier(.68,-0.55,.27,1.55);display:inline-block;">Contáctanos</h2>
+          <p class="contact-desc" style="color:#bfc9ff;font-size:1.1rem;letter-spacing:1px;max-width:600px;margin:0 auto 10px auto;">¿Tienes dudas, sugerencias o quieres unirte a la red arácnida? ¡Escríbenos y te responderemos lo antes posible!</p>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-md-7 col-lg-6">
+            <div class="card shadow card-custom" style="background:rgba(20,20,40,0.92);border:2.5px solid #e62429;border-radius:1.5rem;box-shadow:0 0 16px #e62429cc;">
+              <div class="card-body p-4">
+                <form>
+                  <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" required placeholder="¿Cómo te llamas?">
+                  </div>
+                  <div class="mb-3">
+                    <label for="correo" class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-control" id="correo" required placeholder="tucorreo@ejemplo.com">
+                  </div>
+                  <div class="mb-3">
+                    <label for="mensaje" class="form-label">Mensaje</label>
+                    <textarea class="form-control" id="mensaje" rows="4" required placeholder="¡Cuéntanos tu mensaje arácnido!"></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-danger w-100" style="font-size:1.1rem;letter-spacing:1px;">Enviar mensaje</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+
+    <style>
+      .offcanvas-close-white {
+        filter: invert(1) brightness(2);
+      }
+      .custom-toggler {
+        border: none !important;
+        background: none !important;
+        padding: 0.35rem 0.7rem;
+        border-radius: 50%;
+        transition: background 0.2s;
+        outline: none;
+      }
+      .custom-toggler:focus,
+      .custom-toggler:hover {
+        background: rgba(230,36,41,0.13);
+        box-shadow: 0 0 0 2px #e6242944;
+      }
+      .custom-toggler .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        width: 2.2em;
+        height: 2.2em;
+        background-size: 100% 100%;
+        border-radius: 50%;
+        transition: box-shadow 0.2s;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+  </body>
+</html>
